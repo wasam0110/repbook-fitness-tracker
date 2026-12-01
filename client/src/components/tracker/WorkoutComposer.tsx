@@ -9,6 +9,7 @@ import {
 import { filterExercisesByCategories, getBodyWeightKgAtOrBefore, getPreviousPerformance } from "@/lib/tracker-utils";
 import type { ExerciseOption } from "@/lib/tracker-utils";
 import { formatDate, formatNumber, formatWeight, todayAsLocalDate } from "@/lib/tracker-utils";
+import { getNumericInputDisplayValue, parseNumericInputDraft } from "@/lib/numeric-input";
 import { Minus, Plus, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -38,6 +39,7 @@ export default function WorkoutComposer({ exercises, workouts, weighIns, athlete
   const [selectedExercise, setSelectedExercise] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [entries, setEntries] = useState<WorkoutEntry[]>(existing?.entries ?? []);
+  const [setInputDrafts, setSetInputDrafts] = useState<Record<string, Partial<Record<"weight" | "reps", string>>>>({});
   const [error, setError] = useState("");
 
   const previousByExercise = useMemo(() => {
@@ -88,10 +90,10 @@ export default function WorkoutComposer({ exercises, workouts, weighIns, athlete
     setError("");
   }
 
-  function updateSet(entryId: string, setId: string, field: "weight" | "reps", value: number) {
-    setEntries(current => current.map(entry => entry.id !== entryId ? entry : {
-      ...entry,
-      sets: entry.sets.map(set => set.id !== setId ? set : { ...set, [field]: value }),
+  function updateSetInputDraft(setId: string, field: "weight" | "reps", value: string) {
+    setSetInputDrafts(current => ({
+      ...current,
+      [setId]: { ...current[setId], [field]: value },
     }));
   }
 
@@ -128,6 +130,14 @@ export default function WorkoutComposer({ exercises, workouts, weighIns, athlete
       return;
     }
     const now = new Date().toISOString();
+    const submittedEntries = entries.map(entry => ({
+      ...entry,
+      sets: entry.sets.map(set => ({
+        ...set,
+        weight: parseNumericInputDraft(setInputDrafts[set.id]?.weight, set.weight),
+        reps: parseNumericInputDraft(setInputDrafts[set.id]?.reps, set.reps),
+      })),
+    }));
     onSave({
       id: existing?.id ?? crypto.randomUUID(),
       date,
@@ -138,7 +148,7 @@ export default function WorkoutComposer({ exercises, workouts, weighIns, athlete
       effort,
       bodyWeightKgUsed: calorieEstimate === null ? null : bodyWeightKg,
       calorieEstimateKcal: calorieEstimate,
-      entries,
+      entries: submittedEntries,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
       deletedAt: null,
@@ -250,8 +260,8 @@ export default function WorkoutComposer({ exercises, workouts, weighIns, athlete
                       {entry.sets.map((set, setIndex) => (
                         <div className="set-row" key={set.id}>
                           <span className="set-index">{String(setIndex + 1).padStart(2, "0")}</span>
-                          <label className="set-input"><input type="number" min="0" max="2000" step="0.5" value={set.weight} onChange={event => updateSet(entry.id, set.id, "weight", Number(event.target.value))} aria-label={`Set ${setIndex + 1} weight`} /><span>{set.unit}</span></label>
-                          <label className="set-input reps-input"><input type="number" min="0" max="1000" step="1" value={set.reps} onChange={event => updateSet(entry.id, set.id, "reps", Number(event.target.value))} aria-label={`Set ${setIndex + 1} reps`} /></label>
+                          <label className="set-input"><input type="number" min="0" max="2000" step="0.5" value={getNumericInputDisplayValue(set.weight, setInputDrafts[set.id]?.weight)} onChange={event => updateSetInputDraft(set.id, "weight", event.target.value)} aria-label={`Set ${setIndex + 1} weight`} /><span>{set.unit}</span></label>
+                          <label className="set-input reps-input"><input type="number" min="0" max="1000" step="1" value={getNumericInputDisplayValue(set.reps, setInputDrafts[set.id]?.reps)} onChange={event => updateSetInputDraft(set.id, "reps", event.target.value)} aria-label={`Set ${setIndex + 1} reps`} /></label>
                           <button className="icon-button small-icon" type="button" onClick={() => removeSet(entry.id, set.id)} disabled={entry.sets.length <= 1} aria-label="Remove set"><Minus size={16} /></button>
                         </div>
                       ))}

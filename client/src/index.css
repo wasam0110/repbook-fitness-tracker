@@ -78,7 +78,7 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--paper);
 button, input, select, textarea { font: inherit; }
 button { color: inherit; }
 input, textarea, [contenteditable="true"] { cursor: text; }
-a, a *, button:not(:disabled), button:not(:disabled) *, select:not(:disabled), input[type="file"]:not(:disabled), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) { cursor: pointer; }
+a, a *, label, button:not(:disabled), button:not(:disabled) *, select:not(:disabled), input:not(:disabled):is([type="button"], [type="submit"], [type="reset"], [type="image"], [type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="color"]) { cursor: pointer; }
 button:disabled, button:disabled *, input:disabled, textarea:disabled, select:disabled { cursor: not-allowed; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #d9770666; outline-offset: 2px; }
 ::selection { background: #f3d8ad; color: #292524; }
