@@ -19,6 +19,18 @@ export default defineConfig({
   build: {
     outDir: path.resolve(projectRoot, "dist"),
     emptyOutDir: true,
+    // Keep interdependent chart and utility packages together to avoid chunk cycles.
+    chunkSizeWarningLimit: 650,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("/node_modules/")) return undefined;
+          if (id.includes("/node_modules/@supabase/")) return "supabase";
+          if (["/node_modules/react/", "/node_modules/react-dom/", "/node_modules/scheduler/"].some(packagePath => id.includes(packagePath))) return "react-vendor";
+          return "vendor";
+        },
+      },
+    },
   },
   server: {
     host: "0.0.0.0",
