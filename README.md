@@ -2,6 +2,18 @@
 
 RepBook is a mobile-first, installable workout journal. The React/Vite app is hosted as static files on Vercel. Supabase provides email/password sign-in, an owner-only JSON snapshot table, and a private progress-photo bucket. IndexedDB keeps a device-local copy for offline workouts, measurements, and photos already opened on that device.
 
+## Project overview
+
+RepBook helps users keep their training history in one place. It supports workout logs, body measurements, and progress photos, with a local-first design so workouts and measurements remain available offline and sync when a connection returns.
+
+### Main features
+
+- **Workout journal:** Record and review training sessions, exercises, and measurements.
+- **Progress tracking:** Keep progress photos in private storage and view photos already opened on a device while offline.
+- **Account sync:** Sign in to sync your tracker across devices while keeping data scoped to your account.
+- **Stats and exports:** Review weekly and monthly summaries, export them as CSV, and save printable summaries as PDF.
+- **Data portability:** Export and import JSON backups for workout and measurement records.
+
 ## Requirements
 
 - Node.js 20 or newer
