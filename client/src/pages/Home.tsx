@@ -405,7 +405,7 @@ function Home() {
 
       {showComposer && <WorkoutComposer exercises={exercises} workouts={workouts} weighIns={weighIns} athleteProfile={athleteProfile} existing={editingSession} onClose={() => { setShowComposer(false); setEditingSession(null); }} onSave={session => void saveWorkout(session)} onAddExercise={() => setShowExerciseDialog(true)} />}
       {showExerciseDialog && <ExerciseDialog onClose={() => setShowExerciseDialog(false)} onSave={exercise => void saveExercise(exercise)} />}
-      {showProfileSettings && <ProfileSettingsDialog initialProfile={athleteProfile} syncing={tracker.syncStatus === "syncing"} onSave={saveAthleteProfile} onClose={() => setShowProfileSettings(false)} onSignOut={() => void logout()} />}
+      {showProfileSettings && <ProfileSettingsDialog initialProfile={athleteProfile} syncing={tracker.syncStatus === "syncing"} nutritionUserId={auth.user?.id ?? null} canEditNutrition={auth.isAuthenticated && !tracker.offlineMode} onSave={saveAthleteProfile} onClose={() => setShowProfileSettings(false)} onSignOut={() => void logout()} />}
       <input ref={importRef} className="visually-hidden" type="file" accept="application/json,.json" onChange={event => void importBackup(event.target.files?.[0])} />
     </div>
   );

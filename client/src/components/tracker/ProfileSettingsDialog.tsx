@@ -1,10 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { UserRound, X } from "lucide-react";
 import { AthleteProfileSchema, type AthleteProfile } from "@shared/tracker";
+import NutritionPreferencesEditor from "@/components/tracker/NutritionPreferencesEditor";
 
 type Props = {
   initialProfile: AthleteProfile | null;
   syncing: boolean;
+  nutritionUserId: string | null;
+  canEditNutrition: boolean;
   onSave: (profile: AthleteProfile) => Promise<void>;
   onClose: () => void;
   onSignOut: () => void;
@@ -20,7 +23,15 @@ function optionalNumber(value: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-export default function ProfileSettingsDialog({ initialProfile, syncing, onSave, onClose, onSignOut }: Props) {
+export default function ProfileSettingsDialog({
+  initialProfile,
+  syncing,
+  nutritionUserId,
+  canEditNutrition,
+  onSave,
+  onClose,
+  onSignOut,
+}: Props) {
   const [weightKg, setWeightKg] = useState(asInput(initialProfile?.weightKg));
   const [heightCm, setHeightCm] = useState(asInput(initialProfile?.heightCm));
   const [ageYears, setAgeYears] = useState(asInput(initialProfile?.ageYears));
@@ -100,6 +111,7 @@ export default function ProfileSettingsDialog({ initialProfile, syncing, onSave,
             <button className="button button-primary" type="submit" disabled={saving || syncing}>{saving ? "Saving…" : syncing ? "Syncing…" : "Save profile"}</button>
           </footer>
         </form>
+        <NutritionPreferencesEditor userId={nutritionUserId} canEdit={canEditNutrition} />
       </section>
     </div>
   );

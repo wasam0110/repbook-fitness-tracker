@@ -326,6 +326,33 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .profile-calorie-note { margin-top: 15px; border: 1px solid #ead9bc; border-radius: 9px; padding: 11px 12px; background: #f8f0e3; color: #80705e; }
 .profile-calorie-note strong { color: #9b5e1d; font-size: 9px; }
 .profile-calorie-note p { margin: 5px 0 0; font-size: 9px; line-height: 1.65; }
+.nutrition-settings { margin-top: 19px; border-top: 1px solid #ebe3d7; padding-top: 17px; }
+.nutrition-settings-heading h3 { margin: 4px 0 0; color: #3d342c; font-family: "Roboto Slab", Georgia, serif; font-size: 17px; font-weight: 500; }
+.nutrition-consent { margin: 12px 0 15px; border: 1px solid #ead9bc; border-radius: 9px; padding: 10px 12px; background: #f8f0e3; }
+.nutrition-consent legend { padding: 0 4px; color: #9b5e1d; font-size: 9px; font-weight: 800; }
+.nutrition-toggle-row { display: flex; align-items: flex-start; gap: 8px; color: #594b3a; font-size: 10px; font-weight: 700; line-height: 1.5; }
+.nutrition-toggle-row input, .nutrition-cross-contact input { flex: 0 0 auto; accent-color: var(--amber-deep); }
+.nutrition-consent p, .nutrition-safety-note { margin: 7px 0 0; color: #80705e; font-size: 9px; line-height: 1.6; }
+.nutrition-list-section { margin-top: 15px; border-top: 1px solid #eee7dd; padding-top: 13px; }
+.nutrition-subheading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 10px; margin-bottom: 9px; }
+.nutrition-subheading strong { color: #4b4035; font-family: "Roboto Slab", Georgia, serif; font-size: 12px; font-weight: 600; }
+.nutrition-subheading span, .nutrition-muted { color: #918576; font-size: 9px; line-height: 1.55; }
+.nutrition-add-form { display: grid; grid-template-columns: minmax(120px, .9fr) minmax(120px, 1.5fr) auto; align-items: end; gap: 8px; }
+.nutrition-allergy-form { grid-template-columns: minmax(120px, 1.4fr) auto auto; }
+.nutrition-field { display: flex; min-width: 0; flex-direction: column; gap: 5px; color: #73685c; font-size: 9px; font-weight: 700; }
+.nutrition-field select, .nutrition-field input { width: 100%; min-width: 0; height: 36px; border: 1px solid #e4dbce; border-radius: 8px; padding: 0 9px; background: #fffdf8; color: #453c32; font-size: 10px; }
+.nutrition-add-button { min-height: 36px; padding: 0 10px; }
+.nutrition-cross-contact { display: flex; min-height: 36px; align-items: center; gap: 5px; color: #756a5e; font-size: 8px; white-space: nowrap; }
+.nutrition-chip-list { display: grid; gap: 6px; margin: 9px 0 0; padding: 0; list-style: none; }
+.nutrition-chip-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #eee6db; border-radius: 8px; padding: 6px 8px 6px 10px; background: #fffdf8; }
+.nutrition-chip-list li > span { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.nutrition-chip-list strong { overflow: hidden; color: #4c4136; font-size: 9px; text-overflow: ellipsis; }
+.nutrition-chip-list small { color: #9a8d7d; font-size: 8px; }
+.nutrition-muted { margin: 8px 0 0; }
+.nutrition-safety-note { border-left: 2px solid #c98b3e; padding-left: 8px; }
+.nutrition-loading { display: flex; align-items: center; gap: 7px; color: #82776b; font-size: 9px; }
+.nutrition-status { margin: 9px 0 0; color: var(--green); font-size: 9px; }
+.nutrition-save-row { display: flex; justify-content: flex-end; margin-top: 12px; }
 .profile-modal-footer { align-items: center; }
 .profile-signout { margin-right: auto; color: #9a513f; }
 .profile-footer-spacer { flex: 1; }
@@ -530,6 +557,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .modal-header h2 { font-size: 21px; }
   .profile-fields { grid-template-columns: 1fr; }
   .profile-age-field { grid-column: auto; width: auto; }
+  .nutrition-add-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .nutrition-add-form .nutrition-field { grid-column: 1 / -1; }
+  .nutrition-cross-contact { white-space: normal; }
+  .nutrition-save-row .button { width: 100%; }
   .profile-modal-footer { display: grid; grid-template-columns: 1fr 1fr; }
   .profile-signout { grid-column: 1 / -1; margin-right: 0; }
   .profile-footer-spacer { display: none; }
